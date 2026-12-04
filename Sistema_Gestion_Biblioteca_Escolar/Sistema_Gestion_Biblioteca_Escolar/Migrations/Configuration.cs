@@ -1,23 +1,30 @@
-﻿namespace Sistema_Gestion_Biblioteca_Escolar.Migrations
-{
-    using System;
-    using System.Data.Entity;
-    using System.Data.Entity.Migrations;
-    using System.Linq;
+﻿using System.Data.Entity.Migrations;
+using System.Linq;
+using Sistema_Gestion_Biblioteca_Escolar.Models;
 
-    internal sealed class Configuration : DbMigrationsConfiguration<Sistema_Gestion_Biblioteca_Escolar.Models.BibliotecaContext>
+namespace Sistema_Gestion_Biblioteca_Escolar.Migrations
+{
+    internal sealed class Configuration
+        : DbMigrationsConfiguration<BibliotecaContext>
     {
         public Configuration()
         {
             AutomaticMigrationsEnabled = false;
         }
 
-        protected override void Seed(Sistema_Gestion_Biblioteca_Escolar.Models.BibliotecaContext context)
+        protected override void Seed(BibliotecaContext context)
         {
-            //  This method will be called after migrating to the latest version.
+            // Precarga de una cuenta de demostración.
+            if (!context.Cuentas.Any(c => c.NombreUsuario == "Admin"))
+            {
+                context.Cuentas.Add(new CuentaPersonal
+                {
+                    NombreUsuario = "Admin",
+                    ContrasenaHash = "zAxuitfZAiwu5qhCB2u/54237YJDIqrIyMJ88RBZGVB4UYPBy5xUvIILqI351JR/"
+                });
 
-            //  You can use the DbSet<T>.AddOrUpdate() helper extension method
-            //  to avoid creating duplicate seed data.
+                context.SaveChanges();
+            }
         }
     }
 }
